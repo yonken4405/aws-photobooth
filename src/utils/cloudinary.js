@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/df3nxocat/image/upload';
-const CLOUDINARY_UPLOAD_PRESET = 'cite-photobooth';
+const CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/dcxf0wibe/image/upload';
+const CLOUDINARY_UPLOAD_PRESET = 'awssbg-photobooth';
 
 export const uploadImage = async (imageData) => {
   const formData = new FormData();

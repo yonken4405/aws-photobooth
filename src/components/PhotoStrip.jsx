@@ -44,19 +44,25 @@ function PhotoStrip({ photos }) {
       />
 
       {/* Bottom branding safe-zone */}
-      <div className="flex flex-col items-center justify-center gap-2 pb-4 px-4">
-         
-        <div className='flex flex-row items-center gap-3 justify-center'>
-          <img src="/awscc/awscc_cloud.png" width={100} height={100} alt="AWSCC"/>
+      <div className="strip-branding">
+        <div className="strip-primary-logos">
           <img
-          src="/awscc/it_summit_logo.png"
-          height={52}
-          width={100}
-          alt="IT Next Summit Logo"
-          className="ml-2 z-10"
-        />
+            src="/awscc/it_summit_logo.png"
+            alt="IT Next Summit"
+            className="strip-it-logo"
+          />
+          <img
+            src="/awssbg/aws-sbg-logo-transparent.png"
+            alt="AWS Student Builder Group"
+            className="strip-sbg-logo"
+          />
         </div>
-        <img src="/awscc/swudevslogowhite.png" width={140} height={32} alt="SWUdevs" className="mt-2" />
+
+        <div className="strip-supporting-logos">
+          <img src="/logos/cite-logo.PNG" alt="CITE" className="strip-cite-logo" />
+          <img src="/logos/sbo_logo_light.png" alt="Student Body Organization" className="strip-sbo-logo" />
+          <img src="/awscc/swudevslogowhite.png" alt="SWUdevs" className="strip-swudevs-logo" />
+        </div>
       </div>
     </div>
   );

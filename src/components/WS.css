@@ -11,7 +11,58 @@
 }
 
 body{
-  overflow: hidden;
+  overflow-x: hidden;
+}
+
+.sbg-footer-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 34px;
+}
+
+@media screen and (max-width: 640px) {
+  .welcome-page {
+    padding: 24px 18px 96px;
+  }
+
+  .welcome-content > img {
+    width: min(78vw, 300px);
+    height: auto;
+  }
+
+  .welcome-content > p {
+    font-size: 1rem;
+    letter-spacing: 0.16em;
+  }
+
+  .welcome-page .icon {
+    width: 92px;
+    height: 92px;
+    opacity: 0.55;
+  }
+
+  .welcome-page .icon:nth-of-type(1) { top: 5%; right: 38%; }
+  .welcome-page .icon:nth-of-type(2) { right: -16px; bottom: 18%; }
+  .welcome-page .icon:nth-of-type(3) { right: -12px; top: 18%; }
+  .welcome-page .icon:nth-of-type(4) { left: -16px; top: 18%; }
+  .welcome-page .icon:nth-of-type(5) { left: -12px; bottom: 18%; }
+
+  .powered-by {
+    width: calc(100% - 24px);
+    bottom: 18px;
+  }
+
+  .powered-by p {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .sbg-footer-logo {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
 }
 
 .welcome-container {

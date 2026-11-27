@@ -3,7 +3,7 @@ import './WS.css';
 
 function WelcomeScreen() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen overflow-hidden relative">
+    <div className="welcome-page flex flex-col items-center justify-center min-h-screen overflow-hidden relative">
 
 
       {/* Panpan mascots */}
@@ -14,13 +14,7 @@ function WelcomeScreen() {
       <img src="/awscc/panpan5.png" width={180} height={180} className="icon absolute left-40 bottom-40" alt="Panpan" />
 
       {/* Center content */}
-      <div className="flex flex-col justify-center items-center text-center z-10">
-        {/* Logo row */}
-        {/* <div className="flex flex-row items-center justify-center  gap-x-4 rounded-2xl px-6  ">
-          <img src="/awscc/awscclogo.png" height={52} width={52} alt="AWSCC Logo" className="rounded-full" />
-          <img src="/awscc/swudevslogosquare.png" height={56} width={56} alt="SWUdevs Logo" className="rounded-full" />
-        </div> */}
-
+      <div className="welcome-content flex flex-col justify-center items-center text-center z-10">
         <img
           src="/awscc/it_summit_logo.png"
           height={52}
@@ -36,12 +30,10 @@ function WelcomeScreen() {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center gap-2 justify-center absolute bottom-8 text-center text-sm font-semibold z-10">
-        <p className="text-[#ec6a40]/80 inline-flex items-center gap-2 whitespace-nowrap">
+      <div className="powered-by flex items-center gap-2 justify-center absolute bottom-8 text-center text-sm font-semibold z-10">
+        <p className="text-[#ec6a40]/80 inline-flex items-center gap-2">
           <span>Powered by</span>
-          <img src="/awscc/swudevslogo.png" height={24} width={80} alt="SWUdevs"/>
-          <span>&</span>
-          <img src="/awscc/awscclogo.png" height={30} width={30} alt="AWSCC" className="rounded-full" />
+          <img src="/awssbg/aws-sbg-logo-transparent.png" alt="AWS Student Builder Group" className="sbg-footer-logo" />
         </p>
       </div>
 

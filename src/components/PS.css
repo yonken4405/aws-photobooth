@@ -13,6 +13,63 @@
   text-align: center; */
 }
 
+.strip-branding {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 16px;
+}
+
+.strip-primary-logos,
+.strip-supporting-logos {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.strip-primary-logos {
+  gap: 10px;
+}
+
+.strip-supporting-logos {
+  gap: 12px;
+  min-height: 42px;
+}
+
+.strip-primary-logos img,
+.strip-supporting-logos img {
+  display: block;
+  object-fit: contain;
+}
+
+.strip-it-logo {
+  width: 126px;
+  height: 88px;
+  filter: drop-shadow(0 4px 5px rgba(94, 40, 24, 0.18));
+}
+
+.strip-sbg-logo {
+  width: 104px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(94, 40, 24, 0.18));
+}
+
+.strip-cite-logo,
+.strip-sbo-logo {
+  width: 42px;
+  height: 42px;
+}
+
+.strip-swudevs-logo {
+  width: 104px;
+  height: 32px;
+}
+
 .frame {
   position: relative;
   display: flex;

@@ -90,8 +90,9 @@
 }
 
 .cam-preview{
-    width: 600px;
-    height: 340px;
+    width: min(600px, calc(100vw - 220px));
+    aspect-ratio: 16 / 9;
+    height: auto;
     transform: scaleX(-1);
     border: 5px solid #ec6a40;
     border-radius: 12px;
@@ -149,6 +150,62 @@
   animation: instaxDrop 1.8s ease-out;
 }
 
+.camera-page {
+  padding: 24px 20px 76px;
+  overflow-x: hidden;
+}
+
+.camera-back-btn {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  color: #ec6a40;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #ec6a40;
+  border-radius: 999px;
+  font-family: 'Readex Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(236, 106, 64, 0.14);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.camera-back-btn:hover {
+  color: #fff;
+  background: #ec6a40;
+  transform: translateY(-1px);
+}
+
+.camera-back-btn:focus-visible {
+  outline: 3px solid rgba(236, 106, 64, 0.3);
+  outline-offset: 3px;
+}
+
+.camera-content {
+  width: 100%;
+}
+
+.brand-decoration {
+  position: absolute;
+  width: 180px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.brand-decoration-1 { top: 16px; left: 20px; }
+.brand-decoration-2 { right: 20px; bottom: 16px; }
+
+.camera-powered-by {
+  position: absolute;
+  bottom: 20px;
+}
+
 #hidden-photo-frame {
   position: absolute;
   top: -9999px;
@@ -183,11 +240,17 @@
   border: #ec6a40 solid 2px;
 }
 
+.camera-action-buttons,
 .done-retake-group {
   display: flex;
   gap: 1rem;
+  align-items: center;
   justify-content: center;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.camera-action-buttons .capture-btn {
+  margin-top: 0;
 }
 
 .retake-btn {
@@ -258,14 +321,102 @@
 }
 
 @media (max-width: 768px) {
+  .camera-page {
+    justify-content: flex-start;
+    padding: 18px 12px 32px;
+    overflow-y: auto;
+  }
+
+  .camera-back-btn {
+    position: relative;
+    align-self: flex-start;
+    top: auto;
+    left: auto;
+    margin-bottom: 10px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .camera-content > img {
+    width: min(54vw, 200px);
+    height: auto;
+  }
+
+  .camera-content > p {
+    margin-bottom: 18px;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+  }
+
+  .preview-section {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .countdown,
+  .cam-preview {
+    width: min(100%, 560px);
+  }
+
+  .preview-content,
+  .photos {
+    width: 100%;
+  }
+
+  .photos {
+    display: flex;
+    gap: 6px;
+  }
+
+  .photo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .camera-controls {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .capture-settings {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .capture-settings select {
+    min-width: 0;
+    padding: 10px 14px;
+  }
+
+  .capture-btn,
+  .camera-action-buttons,
+  .done-retake-group {
+    margin-top: 4px;
+  }
+
   .controls-top select {
     width: 100%;
   }
 
+  .camera-action-buttons,
   .done-retake-group {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    width: 100%;
   }
+
+  .camera-action-buttons button,
+  .done-retake-group button { flex: 1; }
 
   .container header {
     flex-direction: column;
@@ -276,6 +427,9 @@
     width: 60px;
     height: 60px;
   }
+
+  .brand-decoration { width: 110px; opacity: 0.06; }
+  .camera-powered-by { position: static; margin-top: 28px; }
 }
 
 @media (min-width: 1280px) {
@@ -334,7 +488,9 @@
   transition: all 0.3s ease-in-out;
 }
 .floating-logo {
-  width: 100px;
+  width: min(240px, 70vw);
+  max-height: 180px;
+  object-fit: contain;
   animation: float 2s ease-in-out infinite;
 }
 

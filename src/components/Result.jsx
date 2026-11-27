@@ -25,25 +25,25 @@ function Result() {
       <img
         src="/awscc/panpan2.png"
         alt="Panpan"
-        className="absolute bottom-4 left-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
+        className="result-mascot absolute bottom-4 left-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
       />
 
        <img
         src="/awscc/panpan4.png"
         alt="Panpan"
-        className="absolute top-4 left-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
+        className="result-mascot absolute top-4 left-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
       />
 
        <img
         src="/awscc/panpan1.png"
         alt="Panpan"
-        className="absolute right-4 top-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
+        className="result-mascot absolute right-4 top-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
       />
 
         <img
         src="/awscc/panpan3.png"
         alt="Panpan"
-        className="absolute right-4 bottom-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
+        className="result-mascot absolute right-4 bottom-4 w-36 opacity-90 pointer-events-none drop-shadow-xl"
       />
 
       {/* Left panel: photostrip + back button */}
@@ -53,11 +53,13 @@ function Result() {
       </div>
 
       {/* Right panel: QR code in safe-zone card */}
-      <div className="flex flex-col justify-center items-center relative z-10">
-        <div className=" p-8 flex flex-col items-center">
+      <div className="result-right flex flex-col justify-center items-center relative z-10">
+        <div className="result-card p-8 flex flex-col items-center">
           <h2 className="scan-text">Scan the QR Code to download</h2>
           <hr className="line" />
-          <QRCode value={imageUrl} size={220} className='border border-[#ec6a40] border-4 rounded-lg'/>
+          <div className="result-qr-frame">
+            <QRCode value={imageUrl} size={220} className="result-qr" />
+          </div>
 
           <div className="mt-6 flex flex-col items-center gap-3">
           <img

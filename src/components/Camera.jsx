@@ -135,10 +135,10 @@ const handleDone = async () => {
 
     const formData = new FormData();
     formData.append('file', imageBlob, 'photostrip.jpg');
-    formData.append('upload_preset', 'cite-photobooth');
+    formData.append('upload_preset', 'awssbg-photobooth');
 
     const res = await axios.post(
-      'https://api.cloudinary.com/v1_1/df3nxocat/image/upload',
+      'https://api.cloudinary.com/v1_1/dcxf0wibe/image/upload',
       formData
     );
 
@@ -170,21 +170,28 @@ const handleDone = async () => {
 }, [isUploading]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen overflow-hidden relative">
+    <div className="camera-page flex flex-col items-center justify-center min-h-screen relative">
+    <button
+      type="button"
+      className="camera-back-btn"
+      onClick={() => navigate('/')}
+      aria-label="Back to welcome page"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Back</span>
+    </button>
     {isUploading && (
       <div className="loader-overlay">
         <div className="loader-content">
-          <img src="/awscc/awscclogo.png" alt="Loading..." className="floating-logo rounded-full" />
+          <img src="/awssbg/aws-sbg-logo-transparent.png" alt="AWS Student Builder Group" className="floating-logo" />
           <h5 className="loading-text">Loading{'.'.repeat(dotCount)}</h5>
         </div>
       </div>
     )}
       {/* Cloud decorations */}
-      <img src="/awscc/awscc_cloud.png" alt="" className="absolute top-4 left-6 w-44 opacity-40 pointer-events-none" />
-      <img src="/awscc/awscc_cloud.png" alt="" className="absolute top-2 right-16 w-56 opacity-30 pointer-events-none" />
-      <img src="/awscc/awscc_cloud.png" alt="" className="absolute bottom-16 left-8 w-48 opacity-35 pointer-events-none" />
-      <img src="/awscc/awscc_cloud.png" alt="" className="absolute bottom-4 right-4 w-36 opacity-40 pointer-events-none" />
-    <div className="flex flex-col items-center justify-center">
+      <img src="/awssbg/aws-sbg-logo-transparent.png" alt="" className="brand-decoration brand-decoration-1" />
+      <img src="/awssbg/aws-sbg-logo-transparent.png" alt="" className="brand-decoration brand-decoration-2" />
+    <div className="camera-content flex flex-col items-center justify-center">
       <br />
       {/* <header>
         <img src="/cite_logo.svg" alt="Logo" className="logo" />
@@ -232,8 +239,8 @@ const handleDone = async () => {
       </div>
 
       
-      <center className="flex justify-center items-center gap-4 mt-4">
-        <section className="flex items-center justify-center gap-4 mt-2">
+      <div className="camera-controls flex justify-center items-center gap-4 mt-4">
+        <section className="capture-settings flex items-center justify-center gap-4 mt-2">
           <h4>{photos.length}/3</h4>
           <select
             value={captureDelay}
@@ -247,37 +254,38 @@ const handleDone = async () => {
             <option value={10}>10 seconds</option>
           </select>
         </section>
-        {photos.length < 3 && (
-          <button
-            className="capture-btn"
-            onClick={handleCaptureClick}
-            disabled={isCapturing}
-          >
-            <span className="btn-content">
-              <span className="material-symbols-rounded">photo_camera</span>
-              Capture
-            </span>
-          </button>
-        )}
-
-        {photos.length === 3 && (
-          <div className="done-retake-group">
+        <div className="camera-action-buttons">
+          {photos.length > 0 && (
             <button className="retake-btn" onClick={handleRetake}>
               Retake
             </button>
+          )}
+
+          {photos.length < 3 && (
+            <button
+              className="capture-btn"
+              onClick={handleCaptureClick}
+              disabled={isCapturing}
+            >
+              <span className="btn-content">
+                <span className="material-symbols-rounded">photo_camera</span>
+                Capture
+              </span>
+            </button>
+          )}
+
+          {photos.length === 3 && (
             <button className="done-btn" onClick={handleDone}>
               <span>Done →</span>
             </button>
-          </div>
-        )}
-      </center>
+          )}
+        </div>
+      </div>
     </div>
-    <div className="flex items-center gap-2 justify-center absolute bottom-8 text-center text-sm font-semibold z-10">
-        <p className="text-[#ec6a40]/80 inline-flex items-center gap-2 whitespace-nowrap">
+    <div className="powered-by camera-powered-by flex items-center justify-center text-center text-sm font-semibold z-10">
+        <p className="text-[#ec6a40]/80 inline-flex items-center gap-2">
           <span>Powered by</span>
-          <img src="/awscc/swudevslogo.png" height={24} width={80} alt="SWUdevs"/>
-          <span>&</span>
-          <img src="/awscc/awscclogo.png" height={30} width={30} alt="AWSCC" className="rounded-full" />
+          <img src="/awssbg/aws-sbg-logo-transparent.png" alt="AWS Student Builder Group" className="sbg-footer-logo" />
         </p>
       </div>
    

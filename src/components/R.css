@@ -6,6 +6,26 @@
   gap: 100px;
 }
 
+.result-right {
+  min-width: 300px;
+}
+
+.result-qr-frame {
+  padding: 8px;
+  background: #fff;
+  border: 4px solid #ec6a40;
+  border-radius: 12px;
+  line-height: 0;
+}
+
+.result-qr {
+  display: block;
+  width: 220px;
+  height: 220px;
+  background: #fff;
+  border-radius: 4px;
+}
+
 .left-panel {
   display: flex;
   flex-direction: column;
@@ -123,4 +143,57 @@
 .material-symbols-rounded {
   font-size: 20px;
   line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .result-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 32px 16px;
+    overflow-y: auto;
+  }
+
+  .left-panel {
+    margin: 0;
+  }
+
+  .photostrip-image {
+    width: min(58vw, 230px);
+  }
+
+  .result-right {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .result-card {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .scan-text {
+    font-size: 18px;
+  }
+
+  .result-qr {
+    width: min(52vw, 190px);
+    height: min(52vw, 190px);
+  }
+
+  .result-mascot {
+    width: 82px;
+    opacity: 0.35;
+  }
+
+  .home-btn {
+    font-size: 16px;
+    padding: 10px 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .result-container { padding-top: 20px; }
+  .photostrip-image { width: min(52vw, 190px); }
+  .result-card img { width: 160px; height: auto; }
 }
