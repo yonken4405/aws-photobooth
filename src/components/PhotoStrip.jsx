@@ -1,11 +1,11 @@
 import React from 'react';
+import ThemeLogo from './ThemeLogo';
 import './PS.css';
 
-function PhotoStrip({ photos }) {
+function PhotoStrip({ photos, theme = 'classic' }) {
   return (
     <div
-      className="frame-container w-[300px] overflow-hidden relative"
-      style={{ background: 'linear-gradient(180deg, #ec6a40 0%, #f58e64 55%, #feb994 100%)' }}
+      className={`frame-container strip-theme-${theme} w-[300px] overflow-hidden relative`}
     >
 
       {/* Photo slots */}
@@ -26,13 +26,13 @@ function PhotoStrip({ photos }) {
         src="/awscc/panpan1.png"
         width={90} height={90}
         alt="Panpan"
-        className="absolute top-36 right-[-5px]"
+        className="strip-mascot absolute top-36 right-[-5px]"
       />
       <img
         src="/awscc/panpan3.png"
         width={90} height={90}
         alt="Panpan"
-        className="absolute top-[330px] left-[-5px] scale-x-[-1]"
+        className="strip-mascot absolute top-[330px] left-[-5px] scale-x-[-1]"
         style={{ transform: 'scaleX(-1)' }}
       />
 
@@ -40,14 +40,16 @@ function PhotoStrip({ photos }) {
         src="/awscc/panpan5.png"
         width={90} height={90}
         alt="Panpan"
-        className="absolute bottom-35 right-[-5px]"
+        className="strip-mascot absolute bottom-35 right-[-5px]"
       />
 
       {/* Bottom branding safe-zone */}
       <div className="strip-branding">
         <div className="strip-primary-logos">
-          <img
-            src="/awscc/it_summit_logo.png"
+          <ThemeLogo
+            theme={theme}
+            classicSrc="/awscc/it_summit_logo.png"
+            summitSrc="/awscc/it_summit_logo.png"
             alt="IT Next Summit"
             className="strip-it-logo"
           />
@@ -60,7 +62,11 @@ function PhotoStrip({ photos }) {
 
         <div className="strip-supporting-logos">
           <img src="/logos/cite-logo.PNG" alt="CITE" className="strip-cite-logo" />
-          <img src="/logos/sbo_logo_light.png" alt="Student Body Organization" className="strip-sbo-logo" />
+          <img
+            src={theme === 'summit' ? '/logos/sbo_logo_dark.png' : '/awscc/sbo_logo_dark.png'}
+            alt="Student Body Organization"
+            className="strip-sbo-logo"
+          />
           <img src="/awscc/swudevslogowhite.png" alt="SWUdevs" className="strip-swudevs-logo" />
         </div>
       </div>

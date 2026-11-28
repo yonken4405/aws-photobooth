@@ -1,9 +1,10 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import QRCode from 'react-qr-code';
+import ThemeLogo from './ThemeLogo';
 import './R.css';
 
-function Result() {
+function Result({ theme }) {
   const { state } = useLocation();
   const navigate = useNavigate();
   const imageUrl = state?.imageUrl;
@@ -62,13 +63,11 @@ function Result() {
           </div>
 
           <div className="mt-6 flex flex-col items-center gap-3">
-          <img
-            src="/awscc/it_summit_logo.png"
+          <ThemeLogo
+            theme={theme}
             height={52}
             width={200}
-            alt="IT Next Summit Logo"
-            className="mt-4"
-            style={{ filter: 'drop-shadow(0 10px 8px rgba(236, 106, 64, 0.35))' }}
+            className="summit-main-logo mt-4"
           />
             <p className="text-2xl font-black text-[#ec6a40] tracking-widest">2026</p>
           <button className="home-btn" onClick={() => navigate('/')}>

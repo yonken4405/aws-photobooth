@@ -13,6 +13,26 @@
   text-align: center; */
 }
 
+.strip-theme-classic {
+  background: linear-gradient(180deg, #ec6a40 0%, #f58e64 55%, #feb994 100%);
+}
+
+.strip-theme-summit {
+  background:
+    radial-gradient(circle at 85% 8%, rgba(237, 83, 98, 0.28), transparent 24%),
+    linear-gradient(180deg, #090a0d 0%, #191015 58%, #771321 100%);
+}
+
+.strip-theme-summit .photo-slot {
+  border: 2px solid #c52b3b;
+  background: #292a30;
+}
+
+.strip-theme-summit .strip-primary-logos,
+.strip-theme-summit .strip-supporting-logos {
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+}
+
 .strip-branding {
   position: relative;
   z-index: 2;
@@ -47,27 +67,35 @@
 }
 
 .strip-it-logo {
-  width: 126px;
-  height: 88px;
+  width: auto;
+  height: 82px;
+  max-width: 126px;
   filter: drop-shadow(0 4px 5px rgba(94, 40, 24, 0.18));
 }
 
 .strip-sbg-logo {
-  width: 104px;
-  height: 88px;
-  object-fit: contain;
+  width: auto;
+  height: 82px;
+  max-width: 96px;
   filter: drop-shadow(0 4px 5px rgba(94, 40, 24, 0.18));
 }
 
-.strip-cite-logo,
+.strip-cite-logo {
+  width: auto;
+  height: 40px;
+  max-width: 42px;
+}
+
 .strip-sbo-logo {
-  width: 42px;
-  height: 42px;
+  width: auto;
+  height: 40px;
+  max-width: 40px;
 }
 
 .strip-swudevs-logo {
-  width: 104px;
-  height: 32px;
+  width: auto;
+  height: 24px;
+  max-width: 104px;
 }
 
 .frame {

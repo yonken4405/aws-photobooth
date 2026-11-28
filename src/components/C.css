@@ -320,6 +320,62 @@
   border: #ec6a40 solid 2px;
 }
 
+[data-theme='summit'] .camera-content > p,
+[data-theme='summit'] .camera-powered-by p,
+[data-theme='summit'] .capture-settings h4 {
+  color: #ed5362;
+}
+
+[data-theme='summit'] .cam-preview,
+[data-theme='summit'] .photo img {
+  border-color: #c52b3b;
+  box-shadow: 0 0 0 1px rgba(237, 83, 98, 0.18), 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='summit'] .capture-settings select {
+  color: #f8f3f3;
+  background: #17181d;
+  border: 1px solid #6f2530;
+}
+
+[data-theme='summit'] .capture-btn,
+[data-theme='summit'] .done-btn {
+  color: #fff;
+  background: linear-gradient(135deg, #941929, #c52b3b);
+  border-color: #ed5362;
+}
+
+[data-theme='summit'] .retake-btn,
+[data-theme='summit'] .camera-back-btn {
+  color: #ed5362;
+  background: rgba(18, 19, 24, 0.92);
+  border-color: #c52b3b;
+}
+
+[data-theme='summit'] .capture-btn:hover,
+[data-theme='summit'] .retake-btn:hover,
+[data-theme='summit'] .camera-back-btn:hover {
+  color: #fff;
+  background: #c52b3b;
+}
+
+[data-theme='summit'] .done-btn::before {
+  background: #f8f3f3;
+}
+
+[data-theme='summit'] .done-btn:hover span {
+  color: #9f1d2c;
+}
+
+[data-theme='summit'] .brand-decoration {
+  opacity: 0.06;
+  filter: saturate(0.75) contrast(1.15);
+}
+
+[data-theme='summit'] .loader-overlay {
+  background: rgba(57, 5, 13, 0.78);
+}
+
 @media (max-width: 768px) {
   .camera-page {
     justify-content: flex-start;

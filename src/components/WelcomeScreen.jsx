@@ -1,10 +1,24 @@
 import { Link } from 'react-router-dom';
+import ThemeLogo from './ThemeLogo';
 import './WS.css';
 
-function WelcomeScreen() {
+function WelcomeScreen({ theme }) {
   return (
     <div className="welcome-page flex flex-col items-center justify-center min-h-screen overflow-hidden relative">
 
+      <div className="classic-constellation" aria-hidden="true">
+        <span className="constellation-line line-a" />
+        <span className="constellation-line line-b" />
+        <span className="constellation-line line-c" />
+        <span className="constellation-line line-d" />
+        <span className="constellation-line line-e" />
+        <span className="constellation-node node-a" />
+        <span className="constellation-node node-b" />
+        <span className="constellation-node node-c" />
+        <span className="constellation-node node-d" />
+        <span className="constellation-node node-e" />
+        <span className="constellation-node node-f" />
+      </div>
 
       {/* Panpan mascots */}
       <img src="/awscc/panpan1.png" width={180} height={180} className="icon absolute right-[45%] top-10" alt="Panpan" />
@@ -15,13 +29,11 @@ function WelcomeScreen() {
 
       {/* Center content */}
       <div className="welcome-content flex flex-col justify-center items-center text-center z-10">
-        <img
-          src="/awscc/it_summit_logo.png"
+        <ThemeLogo
+          theme={theme}
           height={52}
           width={300}
-          alt="IT Next Summit Logo"
-          className="mb-2"
-          style={{ filter: 'drop-shadow(0 10px 8px rgba(236, 106, 64, 0.35))' }}
+          className="summit-main-logo mb-2"
         />
         <p className="text-[#f58e64] text-2xl font-bold tracking-[0.3em]">2026 · PHOTOBOOTH</p>
         <Link to="/camera">

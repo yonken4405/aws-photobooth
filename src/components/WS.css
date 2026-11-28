@@ -10,6 +10,81 @@
   100% { transform: translateY(0); }
 }
 
+@keyframes constellationPulse {
+  0%, 100% { opacity: 0.35; box-shadow: 0 0 8px rgba(207, 45, 63, 0.45); }
+  50% { opacity: 0.95; box-shadow: 0 0 18px rgba(207, 45, 63, 0.85); }
+}
+
+@keyframes laserShimmer {
+  0%, 100% { opacity: 0.16; filter: blur(0); }
+  50% { opacity: 0.48; filter: blur(0.25px); }
+}
+
+.classic-constellation {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.constellation-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(207, 45, 63, 0.8), transparent);
+  transform-origin: left center;
+  animation: laserShimmer 5s ease-in-out infinite;
+}
+
+.constellation-line::after {
+  content: '';
+  position: absolute;
+  inset: -2px 10%;
+  background: inherit;
+  filter: blur(4px);
+  opacity: 0.55;
+}
+
+.line-a { width: 29vw; top: 18%; left: 3%; transform: rotate(18deg); }
+.line-b { width: 24vw; top: 31%; left: 23%; transform: rotate(-27deg); animation-delay: -1.3s; }
+.line-c { width: 31vw; top: 22%; right: -2%; transform: rotate(145deg); animation-delay: -2.7s; }
+.line-d { width: 35vw; bottom: 19%; left: 4%; transform: rotate(-12deg); animation-delay: -3.6s; }
+.line-e { width: 33vw; right: 2%; bottom: 24%; transform: rotate(202deg); animation-delay: -0.8s; }
+
+.constellation-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(207, 45, 63, 0.92);
+  border-radius: 50%;
+  background: #fff5f0;
+  animation: constellationPulse 3.8s ease-in-out infinite;
+}
+
+.constellation-node::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(207, 45, 63, 0.2);
+  border-radius: 50%;
+}
+
+.node-a { top: 17%; left: 10%; }
+.node-b { top: 27%; left: 31%; animation-delay: -1.2s; }
+.node-c { top: 14%; right: 15%; animation-delay: -2.1s; }
+.node-d { bottom: 22%; left: 18%; animation-delay: -0.7s; }
+.node-e { right: 24%; bottom: 17%; animation-delay: -2.8s; }
+.node-f { right: 7%; top: 46%; animation-delay: -1.7s; }
+
+[data-theme='summit'] .classic-constellation {
+  display: block;
+}
+
+[data-theme='summit'] .constellation-node {
+  background: #ed5362;
+}
+
 body{
   overflow-x: hidden;
 }
@@ -62,6 +137,17 @@ body{
     width: 30px;
     height: 30px;
     flex-basis: 30px;
+  }
+
+  .constellation-line { opacity: 0.22; }
+  .line-a, .line-d { width: 55vw; }
+  .line-b, .line-c, .line-e { width: 48vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-line,
+  .constellation-node {
+    animation: none;
   }
 }
 
@@ -156,6 +242,29 @@ h1 {
 
 .start-btn:hover {
   border: #ec6a40 solid 2px;
+}
+
+[data-theme='summit'] .welcome-content > p,
+[data-theme='summit'] .powered-by p {
+  color: #ed5362;
+}
+
+[data-theme='summit'] .start-btn {
+  background: linear-gradient(135deg, #8f1726, #c52b3b);
+  border: 2px solid #ed5362;
+  box-shadow: 0 12px 30px rgba(197, 43, 59, 0.3);
+}
+
+[data-theme='summit'] .start-btn::before {
+  background: #f7f2f2;
+}
+
+[data-theme='summit'] .start-btn:hover span {
+  color: #9f1d2c;
+}
+
+[data-theme='summit'] .welcome-page .icon {
+  filter: drop-shadow(0 12px 20px rgba(197, 43, 59, 0.28));
 }
 
 .icon {

@@ -145,6 +145,34 @@
   line-height: 1;
 }
 
+[data-theme='summit'] .scan-text,
+[data-theme='summit'] .result-card p {
+  color: #ed5362;
+}
+
+[data-theme='summit'] .line {
+  background: #c52b3b;
+}
+
+[data-theme='summit'] .result-qr-frame {
+  border-color: #c52b3b;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.42), 0 0 24px rgba(197, 43, 59, 0.16);
+}
+
+[data-theme='summit'] .home-btn {
+  color: #ed5362;
+  background: #15161b;
+  border-color: #c52b3b;
+}
+
+[data-theme='summit'] .home-btn::before {
+  background: #c52b3b;
+}
+
+[data-theme='summit'] .photostrip-image {
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(237, 83, 98, 0.24);
+}
+
 @media (max-width: 768px) {
   .result-container {
     flex-direction: column;

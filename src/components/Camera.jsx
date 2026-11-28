@@ -1,12 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import PhotoStrip from './PhotoStrip';
+import ThemeLogo from './ThemeLogo';
 import Swal from 'sweetalert2';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './C.css';
 
-function Camera() {
+function Camera({ theme }) {
   const videoRef = useRef(null);
   const [photos, setPhotos] = useState([]);
   const [timer, setTimer] = useState(0);
@@ -92,7 +93,7 @@ function Camera() {
     text: "This will delete all captured photos.",
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#003049',
+    confirmButtonColor: theme === 'summit' ? '#9f1d2c' : '#003049',
     cancelButtonColor: '#C6C6C6',
     confirmButtonText: 'Yes, retake all',
     cancelButtonText: 'Cancel',
@@ -126,7 +127,7 @@ const handleDone = async () => {
 
     const canvas = await html2canvas(container, {
       useCORS: true,
-      backgroundColor: '#ffffff',
+      backgroundColor: theme === 'summit' ? '#08090c' : '#ffffff',
       scale: renderScale,
       removeContainer: true,
     });
@@ -202,13 +203,11 @@ const handleDone = async () => {
           <span className='text-[#1a1a3e] font-black'>NEXT</span>
           <span className='text-[#ec6a40] font-black'> SUMMIT</span>
         </p> */}
-         <img
-          src="/awscc/it_summit_logo.png"
+         <ThemeLogo
+          theme={theme}
           height={52}
           width={200}
-          alt="IT Next Summit Logo"
-            className="block mx-auto mb-2"
-          style={{ filter: 'drop-shadow(0 10px 8px rgba(236, 106, 64, 0.35))' }}
+          className="summit-main-logo block mx-auto mb-2"
         />
         <p className="text-[#f58e64] text-2xl text-center mb-8 font-bold tracking-[0.2em]">2026 · PHOTOBOOTH</p>
 
@@ -233,7 +232,7 @@ const handleDone = async () => {
 
         {/* Hidden PhotoStrip frame for upload purposes */}
         <div id="hidden-photo-frame">
-          <PhotoStrip photos={photos} />
+          <PhotoStrip photos={photos} theme={theme} />
         </div>
       </div>
       </div>
